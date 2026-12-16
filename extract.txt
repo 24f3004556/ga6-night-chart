@@ -62,3 +62,5 @@ click: {"x": 527, "y": 626}
 run_js: const srcs=[...document.querySelectorAll('script')].map(s=>s.textContent).join('').match(/data:image\/png;base64,[A-Za-z0-9+/=]+/g); const box=document.createElement('div'); box.id='__big'; box.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:10px;width:1200px'; srcs.forEach((s,i)=>{const d=document.createElement('div'); d.style.cssText='font:20px monospace;color:#000'; d.textContent='D'+String(i+1).padStart(2,'0'); const im=new Image(); im.src=s; im.style.cssText='width:288px;height:99px;image-rendering:pixelated;display:block'; d.appendChild(im); box.appendChild(d);}); document.body.appendChild(box); return 'ok';
 
 run_js: document.getElementById('__big')?.remove(); window.__v={assignment:'30ad0722021cdf42e55ac570',values:{D01:52028,D02:45828,D03:17866,D04:20132,D05:69499,D06:91825,D07:42059,D08:42763,D09:55681,D10:97060,D11:46264,D12:29304}}; return window.__v;
+
+submit: return window.__v;
