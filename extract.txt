@@ -21,4 +21,8 @@ Always reply with a tool call.
 
 Browser steps
 -------------
-run_js: return 'publish test'
+run_js: const scripts = [...document.querySelectorAll('script')].map(s=>s.textContent); return {scripts, body: document.body.innerText, html: [hidden](0,3000)};
+
+run_js: const src=[...document.querySelectorAll('script')].map(s=>s.textContent).join('\n'); const m=src.match(/const \{type,points\}=(\{.*?\});/s); const data=JSON.parse(m[1]); window.__data=data; const c=document.createElement('canvas'); c.id='ov'; c.width=900; c.height=4*150; c.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#fff'; document.body.appendChild(c); const ctx=c.getContext('2d'); ctx.fillStyle='#000'; ctx.font='bold 16px sans-serif'; const imgs=[]; await Promise.all(data.points.map((p,i)=>new Promise(res=>{const im=new Image(); im.onload=()=>{imgs[i]=im;res()}; im.src=p.image;}))); imgs.forEach((im,i)=>{const col=i%3,row=Math.floor(i/3); const x=col*300,y=row*150; ctx.fillText(data.points[i].label,x+5,y+18); ctx.drawImage(im,x,y+25,256,128);}); return {dims:imgs.map(i=>[i.width,i.height]), buckets:data.points.map(p=>p.bucket)};
+
+run_js: window.__v={D01:52028,D02:45828,D03:17866,D04:20132,D05:69499,D06:91825,D07:42059,D08:42763,D09:55681,D10:97060,D11:46264,D12:29304}; return window.__v;
