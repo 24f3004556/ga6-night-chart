@@ -66,3 +66,7 @@ run_js: document.getElementById('__big')?.remove(); window.__v={assignment:'30ad
 submit: return window.__v;
 
 submit: return {"assignment":"30ad0722021cdf42e55ac570","values":{"D01":52028,"D02":45828,"D03":17866,"D04":20132,"D05":69499,"D06":91825,"D07":42059,"D08":42763,"D09":55681,"D10":97060,"D11":46264,"D12":29304}};
+
+submit: return window.__v;
+
+run_js: const origFetch=window.fetch; window.fetch=async(...a)=>{console.log('fetch',a[0]); return origFetch(...a);}; const origOpen=XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open=function(m,u,...r){console.log('xhr',m,u); return origOpen.call(this,m,u,...r);}; return 'instrumented';
